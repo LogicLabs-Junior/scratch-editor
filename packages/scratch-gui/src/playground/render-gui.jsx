@@ -7,9 +7,27 @@ import GUI from '../containers/gui.jsx';
 import HashParserHOC from '../lib/hash-parser-hoc.jsx';
 import log from '../lib/log.js';
 import {PLATFORM} from '../lib/platform.js';
+import startBridge from './logiclabs-bridge.js';
 
-const onClickLogo = () => {
-    window.location = 'https://scratch.mit.edu';
+const aboutItems = [{
+    title: 'About this editor',
+    onClick: () => window.open('static/about.html', '_blank', 'noopener')
+}];
+
+const LogicLabsGui = ({WrappedGui, backpackHost}) => {
+    const [readOnly, setReadOnly] = React.useState(false);
+    return (
+        <WrappedGui
+            canEditTitle
+            backpackVisible
+            showComingSoon
+            backpackHost={backpackHost}
+            canSave={false}
+            canManageFiles={!readOnly}
+            onClickAbout={aboutItems}
+            onVmInit={vm => startBridge(vm, setReadOnly)}
+        />
+    );
 };
 
 const handleTelemetryModalCancel = () => {
@@ -76,13 +94,9 @@ export default appTarget => {
                 onTelemetryModalOptIn={handleTelemetryModalOptIn}
                 onTelemetryModalOptOut={handleTelemetryModalOptOut}
             /> :
-            <WrappedGui
-                canEditTitle
-                backpackVisible
-                showComingSoon
+            <LogicLabsGui
+                WrappedGui={WrappedGui}
                 backpackHost={backpackHost}
-                canSave={false}
-                onClickLogo={onClickLogo}
             />
     );
 };
