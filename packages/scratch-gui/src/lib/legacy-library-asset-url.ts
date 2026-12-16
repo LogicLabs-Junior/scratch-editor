@@ -1,3 +1,6 @@
+// The build replaces `process.env.LIBRARY_ASSET_HOST` with its value (see webpack.config.js).
+declare const process: {env: {LIBRARY_ASSET_HOST?: string}};
+
 /** Where library assets are served from when no library asset host is configured: a folder beside the page. */
 const DEFAULT_LIBRARY_ASSET_HOST = process.env.LIBRARY_ASSET_HOST || 'library-assets';
 
