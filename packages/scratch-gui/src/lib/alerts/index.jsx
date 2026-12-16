@@ -190,7 +190,7 @@ const alerts = [
                     ),
                     a: learnMoreLink => (
                         <a
-                            href="https://scratch.mit.edu/info/faq/#clouddata"
+                            href="static/about.html"
                             rel="noopener noreferrer"
                             target="_blank"
                         >

@@ -10,11 +10,7 @@ import penInsetIconURL from './pen/pen-small.svg';
 import videoSensingIconURL from './videoSensing/video-sensing.png';
 import videoSensingInsetIconURL from './videoSensing/video-sensing-small.svg';
 
-import text2speechIconURL from './text2speech/text2speech.png';
-import text2speechInsetIconURL from './text2speech/text2speech-small.svg';
 
-import translateIconURL from './translate/translate.png';
-import translateInsetIconURL from './translate/translate-small.png';
 
 import makeymakeyIconURL from './makeymakey/makeymakey.png';
 import makeymakeyInsetIconURL from './makeymakey/makeymakey-small.svg';
@@ -131,50 +127,6 @@ export default [
         featured: true
     },
     {
-        name: (
-            <FormattedMessage
-                defaultMessage="Text to Speech"
-                description="Name for the Text to Speech extension"
-                id="gui.extension.text2speech.name"
-            />
-        ),
-        extensionId: 'text2speech',
-        collaborator: 'Amazon Web Services',
-        iconURL: text2speechIconURL,
-        insetIconURL: text2speechInsetIconURL,
-        description: (
-            <FormattedMessage
-                defaultMessage="Make your projects talk."
-                description="Description for the Text to speech extension"
-                id="gui.extension.text2speech.description"
-            />
-        ),
-        featured: true,
-        internetConnectionRequired: true
-    },
-    {
-        name: (
-            <FormattedMessage
-                defaultMessage="Translate"
-                description="Name for the Translate extension"
-                id="gui.extension.translate.name"
-            />
-        ),
-        extensionId: 'translate',
-        collaborator: 'Google',
-        iconURL: translateIconURL,
-        insetIconURL: translateInsetIconURL,
-        description: (
-            <FormattedMessage
-                defaultMessage="Translate text into many languages."
-                description="Description for the Translate extension"
-                id="gui.extension.translate.description"
-            />
-        ),
-        featured: true,
-        internetConnectionRequired: true
-    },
-    {
         name: 'Makey Makey',
         extensionId: 'makeymakey',
         collaborator: 'JoyLabz',
@@ -230,8 +182,7 @@ export default [
                 description="Message to help people connect to their micro:bit."
                 id="gui.extension.microbit.connectingMessage"
             />
-        ),
-        helpLink: 'https://scratch.mit.edu/microbit'
+        )
     },
     {
         name: 'Go Direct Force & Acceleration',
@@ -274,8 +225,7 @@ export default [
                 description="Message to help people connect to their force and acceleration sensor."
                 id="gui.extension.gdxfor.connectingMessage"
             />
-        ),
-        helpLink: 'https://scratch.mit.edu/vernier'
+        )
     },
     {
         name: 'LEGO MINDSTORMS EV3',
@@ -318,8 +268,7 @@ export default [
                 description="Message to help people connect to their EV3. Must note the PIN should be 1234."
                 id="gui.extension.ev3.connectingMessage"
             />
-        ),
-        helpLink: 'https://scratch.mit.edu/ev3'
+        )
     },
     {
         name: 'LEGO BOOST',
@@ -364,8 +313,7 @@ export default [
                 description="Message to help people connect to their BOOST."
                 id="gui.extension.boost.connectingMessage"
             />
-        ),
-        helpLink: 'https://scratch.mit.edu/boost'
+        )
     },
     {
         name: 'LEGO Education WeDo 2.0',
@@ -410,7 +358,6 @@ export default [
                 description="Message to help people connect to their WeDo."
                 id="gui.extension.wedo2.connectingMessage"
             />
-        ),
-        helpLink: 'https://scratch.mit.edu/wedo'
+        )
     }
 ];

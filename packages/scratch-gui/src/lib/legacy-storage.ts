@@ -69,9 +69,7 @@ export class LegacyStorage implements GUIStorage {
     }
 
     getLibraryAssetUrl (assetId: string, dataFormat: string): string {
-        // Currently defaults to the legacy library asset host.
-        // Consider changing this to use the asset host if we want to start serving library assets
-        // from the asset host instead
+        // Library assets come from the build's library asset host, not the project asset host.
         return buildLibraryAssetUrl(assetId, dataFormat);
     }
 

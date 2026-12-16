@@ -76,7 +76,8 @@ const baseConfig = new ScratchWebpackConfigBuilder(
         'process.env.DEBUG': Boolean(process.env.DEBUG),
         'process.env.GA_ID': `"${process.env.GA_ID || 'UA-000000-01'}"`,
         'process.env.GTM_ENV_AUTH': `"${process.env.GTM_ENV_AUTH || ''}"`,
-        'process.env.GTM_ID': process.env.GTM_ID ? `"${process.env.GTM_ID}"` : null
+        'process.env.GTM_ID': process.env.GTM_ID ? `"${process.env.GTM_ID}"` : null,
+        'process.env.LIBRARY_ASSET_HOST': `"${process.env.LIBRARY_ASSET_HOST || ''}"`
     }))
     .addPlugin(new CopyWebpackPlugin({
         patterns: [
@@ -168,8 +169,6 @@ const buildConfig = baseConfig.clone()
             gui: './src/playground/index.jsx',
             guistandalone: './src/playground/standalone.jsx',
             blocksonly: './src/playground/blocks-only.jsx',
-            compatibilitytesting: './src/playground/compatibility-testing.jsx',
-            sitemaintenance: './src/playground/site-maintenance.jsx',
             player: './src/playground/player.jsx'
         },
         output: {
@@ -201,20 +200,6 @@ const buildConfig = baseConfig.clone()
         filename: 'blocks-only.html',
         template: 'src/playground/index.ejs',
         title: 'LogicLabs Code Editor: Blocks Only'
-    }))
-    .addPlugin(new HtmlWebpackPlugin({
-        ...commonHtmlWebpackPluginOptions,
-        chunks: ['compatibilitytesting'],
-        filename: 'compatibility-testing.html',
-        template: 'src/playground/index.ejs',
-        title: 'LogicLabs Code Editor: Compatibility Testing'
-    }))
-    .addPlugin(new HtmlWebpackPlugin({
-        ...commonHtmlWebpackPluginOptions,
-        chunks: ['sitemaintenance'],
-        filename: 'site-maintenance.html',
-        template: 'src/playground/index.ejs',
-        title: 'LogicLabs Code Editor'
     }))
     .addPlugin(new HtmlWebpackPlugin({
         ...commonHtmlWebpackPluginOptions,

@@ -101,7 +101,7 @@ class ConnectionModal extends React.Component {
         });
     }
     handleHelp () {
-        window.open(this.state.extension.helpLink, '_blank');
+        if (this.state.extension.helpLink) window.open(this.state.extension.helpLink, '_blank');
         this.props.onAnalyticsEvent({
             category: 'extensions',
             action: 'help',

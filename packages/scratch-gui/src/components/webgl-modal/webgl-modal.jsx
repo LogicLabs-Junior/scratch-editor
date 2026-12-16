@@ -34,9 +34,9 @@ const WebGlModal = props => {
                     <p>
                         { /* eslint-disable @stylistic/max-len */ }
                         <FormattedMessage
-                            defaultMessage="Unfortunately it looks like your browser or computer <a>{webGlLink}</a>. This technology is needed for Scratch 3.0 to run."
+                            defaultMessage="Unfortunately it looks like your browser or computer <a>{webGlLink}</a>. This technology is needed for the LogicLabs Code Editor to run."
                             description="WebGL missing message"
-                            id="gui.webglModal.description"
+                            id="logiclabs.webglModal.description"
                             values={{
                                 webGlLink: (
                                     <FormattedMessage
@@ -79,15 +79,15 @@ const WebGlModal = props => {
                             values={{
                                 previewFaqLink: (
                                     <FormattedMessage
-                                        defaultMessage="FAQ"
-                                        description="link to Scratch 3.0 FAQ page"
-                                        id="gui.webglModal.previewfaqlinktext"
+                                        defaultMessage="Test WebGL"
+                                        description="link to a page that tests WebGL support"
+                                        id="logiclabs.webglModal.previewfaqlinktext"
                                     />
                                 ),
                                 a: previewFaqLink => (
                                     <a
                                         className={styles.faqLink}
-                                        href="//scratch.mit.edu/3faq"
+                                        href="https://get.webgl.org/"
                                     >
                                         {previewFaqLink}
                                     </a>
