@@ -4,6 +4,7 @@ import ReactDomClient from 'react-dom/client';
 
 import AppStateHOC from '../lib/app-state-hoc.jsx';
 import GUI from '../containers/gui.jsx';
+import HashParserHOC from '../lib/hash-parser-hoc.jsx';
 import startBridge from './logiclabs-bridge.js';
 
 const aboutItems = [{
@@ -11,7 +12,8 @@ const aboutItems = [{
     onClick: () => window.open('static/about.html', '_blank', 'noopener')
 }];
 
-const WrappedGui = AppStateHOC(GUI);
+// The hash parser starts loading the default project, so the editor stays empty without it.
+const WrappedGui = AppStateHOC(HashParserHOC(GUI));
 
 const LogicLabsGui = ({backpackHost}) => {
     const [readOnly, setReadOnly] = React.useState(false);
