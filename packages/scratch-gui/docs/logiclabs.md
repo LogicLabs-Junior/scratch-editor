@@ -13,3 +13,12 @@ This copy of `scratch-gui` is branded for LogicLabs. It differs from upstream on
 - `src/playground/logiclabs-bridge.js` answers the web app's `postMessage` messages
   (logiclabs-app `docs/scratch-editor.md`).
 - `static/about.html` is the About page.
+
+## Releases and upgrades
+
+- `release/v16.1.0` is Scratch's `v16.1.0` release (commit `d980fd7`) and nothing else. LogicLabs changes are
+  pull requests into it.
+- Each build of ours is tagged on that branch as `v16.1.0-ll.1`, then `ll.2` and so on. The web app and the deploy
+  pin to our tag, so the live code is always known.
+- To move to a new Scratch release such as v16.2.0, cut `release/v16.2.0` from Scratch's tag, cherry-pick the
+  LogicLabs commits onto it, and tag the result `v16.2.0-ll.1`. Keeping our changes small keeps this easy.
