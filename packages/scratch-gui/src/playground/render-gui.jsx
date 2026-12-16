@@ -15,6 +15,7 @@ const WrappedGui = AppStateHOC(GUI);
 
 const LogicLabsGui = ({backpackHost}) => {
     const [readOnly, setReadOnly] = React.useState(false);
+    const handleVmInit = React.useCallback(vm => startBridge(vm, setReadOnly), []);
     return (
         <WrappedGui
             canEditTitle
@@ -24,7 +25,7 @@ const LogicLabsGui = ({backpackHost}) => {
             canSave={false}
             canManageFiles={!readOnly}
             onClickAbout={aboutItems}
-            onVmInit={vm => startBridge(vm, setReadOnly)}
+            onVmInit={handleVmInit}
         />
     );
 };

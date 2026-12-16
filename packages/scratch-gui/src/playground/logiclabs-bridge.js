@@ -1,3 +1,5 @@
+import log from '../lib/log.js';
+
 const SOURCE = 'logiclabs-scratch';
 
 /**
@@ -13,7 +15,7 @@ const startBridge = (vm, setReadOnly) => {
     try {
         parentOrigin = new URL(document.referrer).origin;
     } catch {
-        console.warn('startBridge: no referrer, so the framing page is unknown and the bridge stays off');
+        log.warn('startBridge: no referrer, so the framing page is unknown and the bridge stays off');
         return;
     }
 
@@ -49,7 +51,7 @@ const startBridge = (vm, setReadOnly) => {
                 loading = true;
                 vm.loadProject(message.project).catch(error => {
                     loading = false;
-                    console.error('startBridge: loading the project failed', error);
+                    log.error('startBridge: loading the project failed', error);
                 });
             }
         } else if (message.type === 'request-save' && typeof message.id === 'string') {
@@ -57,7 +59,7 @@ const startBridge = (vm, setReadOnly) => {
                 send({type: 'project', id: message.id, data}, [data]);
             })
                 .catch(error => {
-                    console.error('startBridge: saving the project failed, id', message.id, error);
+                    log.error('startBridge: saving the project failed, id', message.id, error);
                 });
         }
     });

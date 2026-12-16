@@ -22,8 +22,8 @@ const CrashMessage = props => (
             </h2>
             <p>
                 <FormattedMessage
-                    defaultMessage={'We are so sorry, but it looks like the editor has crashed. Please refresh your page to try' +
-                        ' again.'}
+                    defaultMessage={'We are so sorry, but it looks like the editor has crashed. Please refresh your page ' +
+                        'to try again.'}
                     description="Message to inform the user that page has crashed."
                     id="logiclabs.crashMessage.description"
                 />
