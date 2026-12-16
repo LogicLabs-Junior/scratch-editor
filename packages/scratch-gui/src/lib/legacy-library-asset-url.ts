@@ -1,17 +1,14 @@
-/** Host serving library assets when no library asset host is configured. */
-const LEGACY_LIBRARY_ASSET_HOST = 'https://cdn.assets.scratch.mit.edu';
+/** Where library assets are served from when no library asset host is configured: a folder beside the page. */
+const DEFAULT_LIBRARY_ASSET_HOST = process.env.LIBRARY_ASSET_HOST || 'library-assets';
 
 /**
- * Build the URL a library asset is fetched from, in the shape Scratch's asset service uses.
+ * Build the URL a library asset is fetched from. Every library asset is one file named by its md5 and
+ * extension, in the folder that `npm run library-assets` fills.
  * @param {string} assetId - the md5 of the asset.
  * @param {string} dataFormat - the asset's file extension.
  * @param {string} [host] - the host serving the assets, without a trailing slash.
- *   When omitted or empty, the public Scratch asset service is used.
+ *   When omitted or empty, the build's library asset host is used.
  * @returns {string} - the URL to fetch the asset from.
  */
-export const buildLibraryAssetUrl = (assetId: string, dataFormat: string, host?: string): string => {
-    if (!host) {
-        return `${LEGACY_LIBRARY_ASSET_HOST}/internalapi/asset/${assetId}.${dataFormat}/get/`;
-    }
-    return `${host}/internalapi/asset/${assetId}.${dataFormat}/get/`;
-};
+export const buildLibraryAssetUrl = (assetId: string, dataFormat: string, host?: string): string =>
+    `${host || DEFAULT_LIBRARY_ASSET_HOST}/${assetId}.${dataFormat}`;

@@ -70,7 +70,6 @@ import spinThumb from './thumbnails/spin.jpg';
 
 // Extrernal Resources
 import codingCards from './thumbnails/coding-cards.png';
-import faceSensingGame from './thumbnails/face-sensing-game.png';
 
 export const CATEGORIES = {
     gettingStarted: 'gettingStarted',
@@ -1652,17 +1651,6 @@ export default {
             image: 'faceClickerGame'
         }, {
             externalResources: {
-                'Face-Sensing-Game': {
-                    name: (
-                        <FormattedMessage
-                            defaultMessage="Starter Project | Face Sensing Game"
-                            description="Name for the 'Starter Project | Face Sensing Game' resource"
-                            id="gui.howtos.externalResources.faceSensingGame"
-                        />
-                    ),
-                    img: faceSensingGame,
-                    url: 'https://scratch.mit.edu/projects/1210061611'
-                },
                 'Coding-Cards': {
                     name: (
                         <FormattedMessage

@@ -580,9 +580,9 @@ class MenuBar extends React.Component {
                                         onClick={this.props.onOpenRegistration}
                                     >
                                         <FormattedMessage
-                                            defaultMessage="Join Scratch"
-                                            description="Link for creating a Scratch account"
-                                            id="gui.menuBar.joinScratch"
+                                            defaultMessage="Join LogicLabs"
+                                            description="Link for creating an account"
+                                            id="logiclabs.menuBar.join"
                                         />
                                     </button>
                                 ) : null}
