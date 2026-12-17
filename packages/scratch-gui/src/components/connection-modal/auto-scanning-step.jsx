@@ -102,7 +102,8 @@ const AutoScanningStep = props => {
             {showUpdate && (
                 <Box className={classNames(styles.bottomAreaItem, styles.instructions)}>
                     <BalancedFormattedMessage
-                        defaultMessage="If you don't see your device, you may need to update it to work with the editor."
+                        defaultMessage={"If you don't see your device, you may need to update it to work with the " +
+                            'editor.'}
                         description="Prompt for updating a peripheral device"
                         id="logiclabs.connection.auto-scanning.updatePeripheralPrompt"
                     />

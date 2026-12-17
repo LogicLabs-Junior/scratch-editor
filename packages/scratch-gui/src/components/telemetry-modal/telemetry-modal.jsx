@@ -16,8 +16,8 @@ const messages = defineMessages({
         description: 'Telemetry modal label - for accessibility'
     },
     bodyText1: {
-        defaultMessage: 'LogicLabs is always looking to better understand how the editor is used. To help support this effort, ' +
-            'you can allow the editor to automatically send usage information to LogicLabs.',
+        defaultMessage: 'LogicLabs is always looking to better understand how the editor is used. To help support ' +
+            'this effort, you can allow the editor to automatically send usage information to LogicLabs.',
         description: 'First paragraph of body text for telemetry opt-in modal',
         id: 'logiclabs.telemetryOptIn.body1'
     },
