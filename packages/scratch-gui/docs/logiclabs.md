@@ -11,7 +11,9 @@ This copy of `scratch-gui` is branded for LogicLabs. It differs from upstream on
   `npm run library-assets -- <folder>` and serve it at `library-assets/` beside the editor, or set
   `LIBRARY_ASSET_HOST` at build time to another address.
 - `src/playground/logiclabs-bridge.js` answers the web app's `postMessage` messages
-  (logiclabs-app `docs/scratch-editor.md`).
+  (logiclabs-app `docs/scratch-editor.md`). It talks only to the app's origin, `https://learn.logiclabsjc.com` unless
+  `LOGICLABS_APP_ORIGIN` is set at build time. When the editor is framed with no referrer it assumes that origin;
+  when the referrer names another origin the bridge stays off.
 - `static/about.html` is the About page.
 
 ## Releases and upgrades
