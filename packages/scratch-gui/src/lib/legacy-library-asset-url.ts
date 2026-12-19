@@ -15,3 +15,14 @@ const DEFAULT_LIBRARY_ASSET_HOST = process.env.LIBRARY_ASSET_HOST || 'library-as
  */
 export const buildLibraryAssetUrl = (assetId: string, dataFormat: string, host?: string): string =>
     `${host || DEFAULT_LIBRARY_ASSET_HOST}/${assetId}.${dataFormat}`;
+
+/**
+ * Build the full address of a library asset. A worker that loads an asset resolves a relative address from its own
+ * folder (`chunks/`), not from the page, so the address it is given must be complete.
+ * @param {string} assetId - the md5 of the asset.
+ * @param {string} dataFormat - the asset's file extension.
+ * @param {string} [base] - the address the folder is relative to. Defaults to the page.
+ * @returns {string} - the complete URL to fetch the asset from.
+ */
+export const buildAbsoluteLibraryAssetUrl = (assetId: string, dataFormat: string, base?: string): string =>
+    new URL(buildLibraryAssetUrl(assetId, dataFormat), base || document.baseURI).href;

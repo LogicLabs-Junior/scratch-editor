@@ -6,7 +6,7 @@ import {LegacyBackpackStorage} from './legacy-backpack-storage';
 import CloudProvider from './cloud-provider';
 
 import saveProjectToServer from '../lib/save-project-to-server';
-import {buildLibraryAssetUrl} from './legacy-library-asset-url';
+import {buildAbsoluteLibraryAssetUrl, buildLibraryAssetUrl} from './legacy-library-asset-url';
 
 export class LegacyStorage implements GUIStorage {
     private projectHost?: string;
@@ -127,7 +127,7 @@ export class LegacyStorage implements GUIStorage {
 
         storage.addWebStore(
             [storage.AssetType.Sound],
-            asset => `static/extension-assets/scratch3_music/${asset.assetId}.${asset.dataFormat}`
+            asset => this.getAssetGetConfig(asset)
         );
     }
 
@@ -152,7 +152,9 @@ export class LegacyStorage implements GUIStorage {
     }
 
     private getAssetGetConfig (asset: Asset) {
-        return `${this.assetHost}/internalapi/asset/${asset.assetId}.${asset.dataFormat}/get/`;
+        // Costumes, backdrops and sounds come from the library assets folder beside the editor. Students' browsers
+        // never ask the Scratch servers, so the asset host the page sets is not used for reading.
+        return buildAbsoluteLibraryAssetUrl(String(asset.assetId), String(asset.dataFormat));
     }
 
     private getAssetCreateConfig (asset: Asset) {
