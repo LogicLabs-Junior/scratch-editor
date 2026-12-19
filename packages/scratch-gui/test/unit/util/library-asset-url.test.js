@@ -11,7 +11,9 @@ describe('library asset addresses', () => {
         );
     });
 
-    test('a complete host is kept as it is', () => {
-        expect(buildAbsoluteLibraryAssetUrl('abc123', 'svg', 'https://blocks.example.test/')).not.toContain('chunks');
+    test('without a base the address is resolved from the page', () => {
+        expect(buildAbsoluteLibraryAssetUrl('abc123', 'svg')).toBe(
+            new URL('library-assets/abc123.svg', document.baseURI).href
+        );
     });
 });
