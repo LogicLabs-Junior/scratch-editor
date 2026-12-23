@@ -1,5 +1,6 @@
 const test = require('tap').test;
 const TextToSpeech = require('../../src/extensions/scratch3_text2speech/index.js');
+const {setFetch} = require('../../src/util/fetch-with-timeout');
 
 const fakeStage = {
     textToSpeechLanguage: null
@@ -41,4 +42,20 @@ test('use localized spoken language name in place of localized written language 
     const localizedNameForChineseInSpanish = languageMenu.find(el => el.value === 'zh-cn').text;
     t.equal(localizedNameForChineseInSpanish, 'Chino (mandarín)'); // i.e. should not be 'Chino (simplificado)'
     t.end();
+});
+
+test('the speak block sends nothing to a speech service', async t => {
+    const requests = [];
+    global.window = {};
+    setFetch(resource => {
+        requests.push(resource);
+        return Promise.reject(new Error('no network in tests'));
+    });
+    t.teardown(() => {
+        delete global.window;
+        setFetch(global.fetch);
+    });
+    const target = {getCustomState: () => null, setCustomState: () => {}};
+    await ext.speakAndWait({WORDS: 'my name is Amina'}, {target});
+    t.same(requests, []);
 });
