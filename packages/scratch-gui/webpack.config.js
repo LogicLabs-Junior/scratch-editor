@@ -1,3 +1,4 @@
+const {execFileSync} = require('child_process');
 const path = require('path');
 const webpack = require('webpack');
 
@@ -6,6 +7,8 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 const ScratchWebpackConfigBuilder = require('scratch-webpack-configuration');
+
+const ThirdPartyLicencesPlugin = require('./scripts/third-party-licences');
 
 // const STATIC_PATH = process.env.STATIC_PATH || '/static';
 
@@ -19,6 +22,25 @@ const commonHtmlWebpackPluginOptions = {
     // Taken from the middle of: GTM -> Admin -> Environments -> (environment) -> Get Snippet
     // Blank for production
     gtm_env_auth: process.env.GTM_ENV_AUTH || ''
+};
+
+// The About page links to the source of the exact version being served (AGPL section 13).
+const git = (...args) => execFileSync('git', args, {
+    cwd: __dirname,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore']
+}).trim();
+const fillAboutPage = content => {
+    const commit = git('rev-parse', 'HEAD');
+    let label = `commit ${commit.slice(0, 8)}`;
+    try {
+        label = git('describe', '--tags', '--exact-match', '--match', 'v*-ll.*');
+    } catch {
+        // not built from a LogicLabs release tag
+    }
+    return content.toString()
+        .replaceAll('%SOURCE_COMMIT%', commit)
+        .replaceAll('%SOURCE_LABEL%', label);
 };
 
 const cssModuleExceptions = [
@@ -212,7 +234,21 @@ const buildConfig = baseConfig.clone()
         patterns: [
             {
                 from: 'static',
-                to: 'static'
+                to: 'static',
+                transform: (content, file) => (path.basename(file) === 'about.html' ? fillAboutPage(content) : content)
+            },
+            {
+                from: '../../LICENSES',
+                to: 'static/licences'
+            },
+            {
+                from: '../../TRADEMARK',
+                to: 'static/licences/TRADEMARK.txt',
+                toType: 'file'
+            },
+            {
+                from: '../../LOGICLABS-CHANGES.md',
+                to: 'static/licences/changes.txt'
             },
             {
                 from: 'extensions/**',
@@ -220,7 +256,8 @@ const buildConfig = baseConfig.clone()
                 context: 'src/examples'
             }
         ]
-    }));
+    }))
+    .addPlugin(new ThirdPartyLicencesPlugin());
 
 // Skip building `dist/` unless explicitly requested
 // It roughly doubles build time and isn't needed for `scratch-gui` development
