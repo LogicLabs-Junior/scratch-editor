@@ -20,23 +20,25 @@ const startBridge = (vm, setReadOnly) => {
     }
 
     let readOnly = false;
-    let loading = false;
     let isReady = false;
+    // Until the app's project is open, the editor holds another project, which must never be saved over it.
+    let isProjectOpen = true;
+    let opening = Promise.resolve();
 
     const send = (message, transfer = []) => {
         window.parent.postMessage({source: SOURCE, ...message}, parentOrigin, transfer);
     };
 
-    vm.on('PROJECT_LOADED', () => {
+    // The runtime sends this event, and the virtual machine does not pass it on.
+    vm.runtime.on('PROJECT_LOADED', () => {
         if (!isReady) {
             isReady = true;
             send({type: 'ready'});
         }
-        loading = false;
     });
 
     vm.on('PROJECT_CHANGED', () => {
-        if (!readOnly && !loading) send({type: 'changed'});
+        if (isReady && isProjectOpen && !readOnly) send({type: 'changed'});
     });
 
     window.addEventListener('message', event => {
@@ -48,16 +50,20 @@ const startBridge = (vm, setReadOnly) => {
             readOnly = Boolean(message.readOnly);
             setReadOnly(readOnly);
             if (message.project) {
-                loading = true;
-                vm.loadProject(message.project).catch(error => {
-                    loading = false;
-                    log.error('startBridge: loading the project failed', error);
+                isProjectOpen = false;
+                opening = vm.loadProject(message.project).then(() => {
+                    isProjectOpen = true;
+                });
+                opening.catch(error => {
+                    log.error('startBridge: loading the project failed, so it will not be saved', error);
                 });
             }
         } else if (message.type === 'request-save' && typeof message.id === 'string') {
-            vm.saveProjectSb3('arraybuffer').then(data => {
-                send({type: 'project', id: message.id, data}, [data]);
-            })
+            opening.then(() => vm.saveProjectSb3())
+                .then(blob => blob.arrayBuffer())
+                .then(data => {
+                    send({type: 'project', id: message.id, data}, [data]);
+                })
                 .catch(error => {
                     log.error('startBridge: saving the project failed, id', message.id, error);
                 });
