@@ -21,9 +21,10 @@ const startBridge = (vm, setReadOnly) => {
 
     let readOnly = false;
     let isReady = false;
-    // Until the app's project is open, the editor holds another project, which must never be saved over it.
-    let isProjectOpen = true;
-    let opening = Promise.resolve();
+    // Until the app's project is open, the editor holds another project, which must never be saved over it. Before the
+    // first load message there is nothing to wait for either, so a save asked for then gets no answer.
+    let isProjectOpen = false;
+    let opening = null;
 
     const send = (message, transfer = []) => {
         window.parent.postMessage({source: SOURCE, ...message}, parentOrigin, transfer);
@@ -56,9 +57,14 @@ const startBridge = (vm, setReadOnly) => {
                 });
                 opening.catch(error => {
                     log.error('startBridge: loading the project failed, so it will not be saved', error);
+                    send({type: 'load-failed'});
                 });
+            } else {
+                // A new project: the one the editor starts with.
+                isProjectOpen = true;
+                opening = Promise.resolve();
             }
-        } else if (message.type === 'request-save' && typeof message.id === 'string') {
+        } else if (message.type === 'request-save' && typeof message.id === 'string' && opening) {
             opening.then(() => vm.saveProjectSb3())
                 .then(blob => blob.arrayBuffer())
                 .then(data => {

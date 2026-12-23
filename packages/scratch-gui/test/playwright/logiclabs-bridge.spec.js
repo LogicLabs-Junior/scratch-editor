@@ -71,7 +71,17 @@ test.describe('the editor inside the LogicLabs web app', () => {
         expect(await countChanged(nextVisit)).toBe(0);
     });
 
-    test('a project that fails to open is never saved over', async ({page}) => {
+    test('nothing is saved before the app has said which project to open', async ({page}) => {
+        const editor = await openEditor(page);
+        await page.evaluate(() => window.toEditor({type: 'request-save', id: 'early'}));
+        await spriteName(editor).fill('Amina');
+        await spriteName(editor).press('Enter');
+        await page.waitForTimeout(2000);
+        const types = await page.evaluate(() => window.messages.map(({type}) => type));
+        expect(types).toEqual(['ready']);
+    });
+
+    test('a project that fails to open is reported, and never saved over', async ({page}) => {
         const editor = await openEditor(page);
         await load(page, [1, 2, 3]);
         await page.evaluate(() => window.toEditor({type: 'request-save', id: 'broken'}));
@@ -79,7 +89,7 @@ test.describe('the editor inside the LogicLabs web app', () => {
         await spriteName(editor).press('Enter');
         await page.waitForTimeout(2000);
         const types = await page.evaluate(() => window.messages.map(({type}) => type));
-        expect(types).toEqual(['ready']);
+        expect(types).toEqual(['ready', 'load-failed']);
     });
 
     test('a read only project hides the file menu, sends no changes and keeps the About menu', async ({page}) => {
