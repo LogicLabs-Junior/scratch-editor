@@ -26,17 +26,16 @@ describe('Working with shortcut to Tutorials library', () => {
         await loadUri(uri);
         // make sure there is a tutorial visible that doesn't have a shortcut
         await clickText('Make It Spin');
-        await findByXpath('//div[contains(@class, "step-video")]');
+        await findByXpath('//img[contains(@class, "step-image")]');
 
         // Make sure the background is still interactable
         await clickText('Costumes');
         await clickText('Code');
     });
 
-    test('can open hidden tutorials', async () => {
-        await loadUri(`${uriPrefix}whatsnew`);
-        // should open the tutorial video immediately
-        await findByXpath('//div[contains(@class, "step-video")]');
+    test('can open a tutorial from its address', async () => {
+        await loadUri(`${uriPrefix}make-it-spin`);
+        await findByXpath('//img[contains(@class, "step-image")]');
     });
     // @todo navigating cards, etc.
 });
