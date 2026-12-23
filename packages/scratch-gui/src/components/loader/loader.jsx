@@ -61,36 +61,6 @@ const messages = [
     {
         message: (
             <FormattedMessage
-                defaultMessage="Herding cats …"
-                description="One of the loading messages"
-                id="gui.loader.message5"
-            />
-        ),
-        weight: 1
-    },
-    {
-        message: (
-            <FormattedMessage
-                defaultMessage="Transmitting nanos …"
-                description="One of the loading messages"
-                id="gui.loader.message6"
-            />
-        ),
-        weight: 1
-    },
-    {
-        message: (
-            <FormattedMessage
-                defaultMessage="Inflating gobos …"
-                description="One of the loading messages"
-                id="gui.loader.message7"
-            />
-        ),
-        weight: 1
-    },
-    {
-        message: (
-            <FormattedMessage
                 defaultMessage="Preparing emojis …"
                 description="One of the loading messages"
                 id="gui.loader.message8"
@@ -184,6 +154,13 @@ class LoaderComponent extends React.Component {
                                 </div>
                             ))}
                         </div>
+                    </div>
+                    <div className={styles.notice}>
+                        <FormattedMessage
+                            defaultMessage="This editor is not made or endorsed by the Scratch Foundation."
+                            description="Notice on the loading screen that LogicLabs, not Scratch, makes this editor"
+                            id="logiclabs.loader.notice"
+                        />
                     </div>
                 </div>
             </div>

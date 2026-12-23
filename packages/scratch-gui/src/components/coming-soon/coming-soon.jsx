@@ -8,9 +8,6 @@ import ReactTooltip from 'react-tooltip';
 
 import styles from './coming-soon.css';
 
-import awwCatIcon from './aww-cat.png';
-import coolCatIcon from './cool-cat.png';
-
 const messages = defineMessages({
     message1: {
         defaultMessage: 'Don\'t worry, we\'re on it {emoji}',
@@ -50,20 +47,11 @@ class ComingSoonContent extends React.Component {
     }
     getRandomMessage () {
         // randomly chooses a messages from `messages` to display in the tooltip.
-        const images = [awwCatIcon, coolCatIcon];
         const messageNumber = Math.floor(Math.random() * Object.keys(messages).length) + 1;
-        const imageNumber = Math.floor(Math.random() * Object.keys(images).length);
         return (
             <FormattedMessage
                 {...messages[`message${messageNumber}`]}
-                values={{
-                    emoji: (
-                        <img
-                            className={styles.comingSoonImage}
-                            src={images[imageNumber]}
-                        />
-                    )
-                }}
+                values={{emoji: ''}}
             />
         );
     }

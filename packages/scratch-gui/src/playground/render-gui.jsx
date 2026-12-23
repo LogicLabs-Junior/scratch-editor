@@ -22,7 +22,6 @@ const LogicLabsGui = ({backpackHost}) => {
         <WrappedGui
             canEditTitle
             backpackVisible
-            showComingSoon
             backpackHost={backpackHost}
             canSave={false}
             canManageFiles={!readOnly}
