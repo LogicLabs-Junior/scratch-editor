@@ -3,7 +3,6 @@ import {TranslatorFunction} from '../../gui-config';
 
 
 import popWav from '!arraybuffer-loader!./83a9787d4cb6f3b7632b4ddfebf74367.wav?';
-import meowWav from '!arraybuffer-loader!./83c36d806dc92327b9e7049a565c6bff.wav?';
 import backdrop from '!raw-loader!./cd21514d0531fdffb22204e0ec5ed84a.svg?';
 import costume1 from '!raw-loader!./8672d9203e298e4dedb05824261f9fef.svg?';
 import costume2 from '!raw-loader!./8a1d29107e0281753f694b9cf86f86f3.svg?';
@@ -34,11 +33,6 @@ const defaultProject = (translator?: TranslatorFunction) => {
         assetType: 'Sound',
         dataFormat: 'WAV',
         data: new Uint8Array(popWav)
-    }, {
-        id: '83c36d806dc92327b9e7049a565c6bff',
-        assetType: 'Sound',
-        dataFormat: 'WAV',
-        data: new Uint8Array(meowWav)
     }, {
         id: 'cd21514d0531fdffb22204e0ec5ed84a',
         assetType: 'ImageVector',

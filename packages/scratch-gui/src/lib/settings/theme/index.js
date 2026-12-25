@@ -24,7 +24,8 @@ const themeMap = {
     },
     [CAT_BLOCKS_THEME]: {
         label: messages[CAT_BLOCKS_THEME],
-        isAvailable: () => true
+        // The cat faces resemble a Scratch character, so LogicLabs does not offer this theme.
+        isAvailable: () => false
     }
 };
 

@@ -8,7 +8,7 @@ import Dots from './dots.jsx';
 import helpIcon from './icons/help.svg';
 import backIcon from './icons/back.svg';
 import bluetoothIcon from './icons/bluetooth.svg';
-import scratchLinkIcon from './icons/scratchlink.svg';
+import deviceLinkIcon from './icons/device-link.svg';
 
 import styles from './connection-modal.css';
 
@@ -23,14 +23,14 @@ const UnavailableStep = props => (
                     <div className={styles.helpStepImage}>
                         <img
                             className={styles.scratchLinkIcon}
-                            src={scratchLinkIcon}
+                            src={deviceLinkIcon}
                         />
                     </div>
                     <div className={styles.helpStepText}>
                         <FormattedMessage
-                            defaultMessage="Make sure you have Scratch Link installed and running"
-                            description="Message for getting Scratch Link installed"
-                            id="gui.connection.unavailable.installscratchlink"
+                            defaultMessage="Make sure the app that connects devices is installed and running"
+                            description="Message for getting the device connection app installed"
+                            id="logiclabs.connection.unavailable.installDeviceLink"
                         />
                     </div>
                 </div>

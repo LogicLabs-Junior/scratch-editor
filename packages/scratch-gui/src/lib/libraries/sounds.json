@@ -3325,7 +3325,7 @@
         "sampleCount": 36577
     },
     {
-        "name": "Scratch Beatbox",
+        "name": "Turntable Beatbox",
         "assetId": "859249563a7b1fc0f6e92e36d1db81c7",
         "md5ext": "859249563a7b1fc0f6e92e36d1db81c7.wav",
         "dataFormat": "wav",
@@ -3334,7 +3334,7 @@
         "sampleCount": 23104
     },
     {
-        "name": "Scratchy Beat",
+        "name": "Turntable Beat",
         "assetId": "289dc558e076971e74dd1a0bd55719b1",
         "md5ext": "289dc558e076971e74dd1a0bd55719b1.wav",
         "dataFormat": "wav",
