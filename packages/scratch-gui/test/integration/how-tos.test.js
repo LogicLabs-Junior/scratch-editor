@@ -28,8 +28,7 @@ describe('Working with the how-to library', () => {
         await clickText('Costumes');
         await clickXpath('//*[@aria-label="Tutorials"]');
         await clickText('Add a Backdrop'); // Modal should close
-        // Make sure YouTube video on card appears
-        await findByXpath('//div[contains(@class, "step-video")]');
+        await findByXpath('//img[contains(@class, "step-image")]');
         const logs = await getLogs();
         await expect(logs).toEqual([]);
     });

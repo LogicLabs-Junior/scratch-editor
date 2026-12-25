@@ -56,6 +56,7 @@
     "i18n:push": "tx-push-src scratch-editor interface translations/en.json",
     "i18n:src": "rimraf ./translations/messages/src && babel src > tmp.js && rimraf tmp.js && build-i18n-src ./translations/messages/src ./translations/",
     "library-assets": "node scripts/library-assets.mjs",
+    "logiclabs-changes": "node scripts/logiclabs-changes.mjs",
     "prepare": "node scripts/prepare.mjs",
     "prepublishOnly": "echo \"Please publish through CI only.\" && exit 1",
     "start": "webpack serve",
