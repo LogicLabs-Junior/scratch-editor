@@ -18,6 +18,8 @@ This copy of `scratch-gui` is branded for LogicLabs. It differs from upstream on
   `LIBRARY_ASSET_HOST` at build time to another address.
 - `src/playground/logiclabs-bridge.js` answers the web app's `postMessage` messages
   (logiclabs-app `docs/scratch-editor.md`).
+- `static/old-browsers.js` adds the functions Chrome 90 does not have. It is the page's first script, because without it
+  the editor stops with an error while it starts.
 - `static/about.html` is the About page. It opens from the About menu, also when a project is read only. Its list of
   changes and logiclabs-app `docs/scratch-editor.md` must say the same thing.
 
