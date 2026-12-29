@@ -1,4 +1,5 @@
 const {execFileSync} = require('child_process');
+const fs = require('fs');
 const path = require('path');
 const webpack = require('webpack');
 
@@ -41,6 +42,12 @@ const fillAboutPage = content => {
     return content.toString()
         .replaceAll('%SOURCE_COMMIT%', commit)
         .replaceAll('%SOURCE_LABEL%', label);
+};
+
+// Written into the editor's page, so it shows while the editor itself still downloads.
+const readStartScreen = () => {
+    const read = name => fs.readFileSync(path.join(__dirname, 'src/playground', name), 'utf8');
+    return `${read('start-screen.html')}<script>${read('start-screen.js')}</script>`;
 };
 
 const cssModuleExceptions = [
@@ -207,6 +214,7 @@ const buildConfig = baseConfig.clone()
         ...commonHtmlWebpackPluginOptions,
         chunks: ['gui'],
         template: 'src/playground/index.ejs',
+        startScreen: readStartScreen(),
         title: 'LogicLabs Code Editor'
     }))
     .addPlugin(new HtmlWebpackPlugin({

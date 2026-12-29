@@ -6,6 +6,7 @@ import AppStateHOC from '../lib/app-state-hoc.jsx';
 import GUI from '../containers/gui.jsx';
 import HashParserHOC from '../lib/hash-parser-hoc.jsx';
 import startBridge from './logiclabs-bridge.js';
+import hideStartScreen from './hide-start-screen.js';
 
 const aboutItems = [{
     title: 'About this editor',
@@ -18,6 +19,10 @@ const WrappedGui = AppStateHOC(HashParserHOC(GUI));
 const LogicLabsGui = ({backpackHost}) => {
     const [readOnly, setReadOnly] = React.useState(false);
     const handleVmInit = React.useCallback(vm => startBridge(vm, setReadOnly), []);
+    // From here the editor shows its own loading screen, and its own errors.
+    React.useEffect(() => {
+        hideStartScreen();
+    }, []);
     return (
         <WrappedGui
             canEditTitle

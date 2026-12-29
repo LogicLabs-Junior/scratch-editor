@@ -11,7 +11,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $motion-primary;
+    /* Darker than the motion blue, so the white words are easy to read. The start screen has the same blue. */
+    background-color: #1f61ad;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     text-align: center;
     color: white;
