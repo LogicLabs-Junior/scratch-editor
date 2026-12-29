@@ -65,3 +65,26 @@ test('an editor that does not download says so, and opens for the app after Try 
     await page.waitForFunction(() => window.messages.includes('ready'), null, {timeout: 45000});
     await expect(editor.locator('#start-screen')).toHaveCount(0);
 });
+
+test('an error of something else on the page does not stop the wait, or hide Try again', async ({page}) => {
+    let cut = () => {};
+    const held = new Promise(resolve => {
+        cut = () => resolve(null);
+    });
+    await open(page, route => held.then(() => route.abort()));
+    const editor = page.frameLocator('iframe');
+    await expect(editor.getByRole('button', {name: 'Play while you wait'})).toBeVisible();
+
+    // As a script that a browser extension puts on the page would.
+    await editor.locator('body').evaluate(() => new Promise(resolve => {
+        window.addEventListener('error', () => setTimeout(resolve), {once: true});
+        setTimeout(() => {
+            throw new Error('not the editor');
+        });
+    }));
+    await expect(editor.getByRole('heading', {name: 'Your block editor is opening'})).toBeVisible();
+
+    cut();
+    await expect(editor.getByRole('heading', {name: 'The block editor did not download'})).toBeVisible();
+    await expect(editor.getByRole('button', {name: 'Try again'})).toBeVisible();
+});

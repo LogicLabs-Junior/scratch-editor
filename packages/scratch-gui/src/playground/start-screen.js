@@ -179,6 +179,8 @@
     const onError = function (event) {
         // A script that did not download reports it on its own element, and one that stopped reports it on the window.
         if (event.target === window) {
+            // Anything else that stops, such as a script a browser extension put here, does not stop the editor.
+            if (event.filename !== editor) return;
             if (missed) failDownload();
             else fail('The block editor did not start', 'Reload the page. If it still does not open, tell your tutor.');
         } else if (event.target.src === editor) {
