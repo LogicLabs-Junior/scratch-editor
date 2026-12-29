@@ -7,8 +7,8 @@ apply to these changes too.
 `npm run logiclabs-changes` in `packages/scratch-gui` writes this file. Run it before each release.
 
 - 2026-12-23 removed: 880 tutorial pictures in packages/scratch-gui/src/lib/libraries/decks/steps/
-- 2026-12-23 added: LOGICLABS-CHANGES.md
-- 2026-12-23 added: packages/scratch-gui/docs/logiclabs.md
+- 2026-12-29 added: LOGICLABS-CHANGES.md
+- 2026-12-29 added: packages/scratch-gui/docs/logiclabs.md
 - 2026-12-23 changed: packages/scratch-gui/package.json
 - 2026-12-16 added: packages/scratch-gui/scripts/library-assets.mjs
 - 2026-12-23 added: packages/scratch-gui/scripts/logiclabs-changes.mjs
@@ -96,21 +96,23 @@ apply to these changes too.
 - 2026-12-23 changed: packages/scratch-gui/src/lib/settings/theme/index.js
 - 2026-12-16 changed: packages/scratch-gui/src/lib/titled-hoc.jsx
 - 2026-12-16 removed: packages/scratch-gui/src/playground/compatibility-testing.jsx
-- 2026-12-16 changed: packages/scratch-gui/src/playground/index.ejs
+- 2026-12-29 changed: packages/scratch-gui/src/playground/index.ejs
 - 2026-12-23 added: packages/scratch-gui/src/playground/logiclabs-bridge.js
 - 2026-12-16 removed: packages/scratch-gui/src/playground/render-gui-site-maintenance.jsx
 - 2026-12-23 changed: packages/scratch-gui/src/playground/render-gui-standalone.jsx
 - 2026-12-23 changed: packages/scratch-gui/src/playground/render-gui.jsx
 - 2026-12-16 removed: packages/scratch-gui/src/playground/site-maintenance.jsx
-- 2026-12-23 added: packages/scratch-gui/static/about.html
+- 2026-12-29 added: packages/scratch-gui/static/about.html
 - 2026-12-16 removed: packages/scratch-gui/static/favicon.ico
 - 2026-12-16 added: packages/scratch-gui/static/favicon.svg
+- 2026-12-29 added: packages/scratch-gui/static/old-browsers.js
 - 2026-12-23 changed: packages/scratch-gui/test/integration/backdrops.test.js
 - 2026-12-23 changed: packages/scratch-gui/test/integration/blocks-standalone.test.js
 - 2026-12-23 changed: packages/scratch-gui/test/integration/blocks.test.js
 - 2026-12-23 changed: packages/scratch-gui/test/integration/how-tos.test.js
 - 2026-12-23 changed: packages/scratch-gui/test/integration/sounds.test.js
 - 2026-12-23 changed: packages/scratch-gui/test/integration/tutorials-shortcut.test.js
+- 2026-12-29 changed: packages/scratch-gui/test/playwright/editor-loads.spec.js
 - 2026-12-23 added: packages/scratch-gui/test/playwright/logiclabs-bridge.spec.js
 - 2026-12-19 added: packages/scratch-gui/test/unit/util/library-asset-url.test.js
 - 2026-12-23 added: packages/scratch-gui/test/unit/util/trademarks.test.js

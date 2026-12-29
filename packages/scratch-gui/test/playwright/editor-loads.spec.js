@@ -12,3 +12,17 @@ test('the editor loads and the Backpack header is visible', async ({page}) => {
     await expect(page.getByText('Backpack', {exact: true})).toBeVisible();
     expect(pageErrors, 'uncaught exceptions during editor load').toEqual([]);
 });
+
+test('the editor loads in a browser without the newer functions, such as Chrome 90', async ({page}) => {
+    const pageErrors = [];
+    page.on('pageerror', err => pageErrors.push(err.stack || err.message || String(err)));
+    await page.addInitScript(() => {
+        for (const name of ['at', 'findLast', 'findLastIndex', 'toSorted', 'toReversed']) delete Array.prototype[name];
+        delete Object.hasOwn;
+    });
+
+    await page.goto('index.html');
+
+    await expect(page.getByText('Backpack', {exact: true})).toBeVisible();
+    expect(pageErrors, 'uncaught exceptions during editor load').toEqual([]);
+});
