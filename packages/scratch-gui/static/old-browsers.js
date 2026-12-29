@@ -43,6 +43,17 @@
         });
         return made;
     });
+    // Block comments use this without looking whether the browser has it. Another library looks first, and passes an
+    // option.
+    add(window.Element.prototype, 'checkVisibility', function (options) {
+        const style = window.getComputedStyle(this);
+        if (!this.isConnected || style.display === 'contents') return false;
+        for (let each = this; each; each = each.parentElement || each.getRootNode().host) {
+            if (window.getComputedStyle(each).display === 'none') return false;
+        }
+        const strict = options && (options.checkVisibilityCSS || options.visibilityProperty);
+        return !strict || style.visibility === 'visible';
+    });
     // Only on https and localhost, like the browser's own.
     if (window.crypto && window.crypto.subtle) {
         add(window.crypto, 'randomUUID', () => {
