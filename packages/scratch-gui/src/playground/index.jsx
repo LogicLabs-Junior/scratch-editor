@@ -10,6 +10,7 @@ import ReactDomClient from 'react-dom/client';
 import AppStateHOC from '../lib/app-state-hoc.jsx';
 import BrowserModalComponent from '../components/browser-modal/browser-modal.jsx';
 import supportedBrowser from '../lib/supported-browser';
+import hideStartScreen from './hide-start-screen.js';
 
 import styles from './index.css';
 
@@ -29,4 +30,5 @@ if (supportedBrowser()) {
     const root = ReactDomClient.createRoot(appTarget);
     // eslint-disable-next-line react/jsx-no-bind
     root.render(<WrappedBrowserModalComponent onBack={handleBack} />);
+    hideStartScreen();
 }

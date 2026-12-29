@@ -18,8 +18,12 @@ This copy of `scratch-gui` is branded for LogicLabs. It differs from upstream on
   `LIBRARY_ASSET_HOST` at build time to another address.
 - `src/playground/logiclabs-bridge.js` answers the web app's `postMessage` messages
   (logiclabs-app `docs/scratch-editor.md`).
-- `static/old-browsers.js` adds the functions Chrome 90 does not have. It is the page's first script, because without it
-  the editor stops with an error while it starts.
+- `static/old-browsers.js` adds the functions Chrome 90 does not have. It runs before the editor, because without it the
+  editor stops with an error while it starts.
+- `src/playground/start-screen.html` and `start-screen.js` are what a student sees while the editor downloads: a few
+  words, a small jumping game, and "Try again" when the download fails. The build writes both into `index.html` itself,
+  so they show before anything else arrives. They go as soon as the editor is on the page. The loading screen
+  (`src/components/loader/loader.css`) has the same darker blue.
 - `static/about.html` is the About page. It opens from the About menu, also when a project is read only. Its list of
   changes and logiclabs-app `docs/scratch-editor.md` must say the same thing.
 
@@ -63,6 +67,6 @@ from its tag, in a clean clone.
    `NODE_ENV=production npm run build:dev`, which writes the editor to `build/`.
 4. Pack `build/` without `standalone.html`, `blocks-only.html`, `player.html` and their scripts (`guistandalone.*`,
    `blocksonly.*`, `player.*`). They are pages for testing and have no About menu.
-5. Run `npx playwright test logiclabs-bridge` on that build. It opens, changes, saves and reopens a project the way the
-   web app does.
+5. Run `npx playwright test logiclabs-bridge start-screen` on that build. The first opens, changes, saves and reopens a
+   project the way the web app does. The second holds back and cuts the download.
 6. Open the About page from the packed files and check that it names the new tag and that every link opens.
